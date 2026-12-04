@@ -1,1 +1,484 @@
+/* ==========================================================================
+   No Black Boxes — shared site styles
+   Loaded by every page through _includes/head.html.
 
+   CONTENTS
+   1. Theme      colours and fonts — change these to re-theme the whole site
+   2. Base       page background and defaults
+   3. Menu       top navigation bar and mobile menu
+   4. Components headings, labels and buttons used on most pages
+   5. Footer
+   6. Scroll fade-in
+   7. Mobile     layout changes below 960px
+
+   Styles used by only one page stay in that page's own <style> block.
+   ========================================================================== */
+
+
+/* 1. THEME ================================================================ */
+
+:root {
+  /* Backgrounds */
+  --bg: #0a0a0a;
+  --bg-2: #111111;
+  --bg-3: #1c1c1c;
+  --bg-card: #0f0f0f;
+
+  /* Lines and borders */
+  --border: rgba(247,243,237,0.10);
+  --border-2: rgba(247,243,237,0.18);
+  --neutral-dim: rgba(247,243,237,0.05);
+
+  /* Main accent colour */
+  --gold: #c8a04a;
+  --gold-dim: rgba(200,160,74,0.13);
+  --gold-line: rgba(200,160,74,0.40);
+
+  /* Secondary accents (kit = blue, courses = orange, certification = green) */
+  --green: #8ab87a;
+  --green-dim: rgba(138,184,122,0.13);
+  --green-line: rgba(138,184,122,0.40);
+  --blue: #6ba8c4;
+  --blue-dim: rgba(107,168,196,0.13);
+  --orange: #c86828;
+
+  /* Text */
+  --cream: #f7f3ed;
+  --text: #f7f3ed;
+  --text-2: rgba(247,243,237,0.78);
+  --text-3: rgba(247,243,237,0.50);
+  --text-4: rgba(247,243,237,0.35);
+
+  /* Fonts */
+  --font-serif: 'Playfair Display',Georgia,serif;
+  --font-mono: 'DM Mono',monospace;
+  --font-sans: 'Inter',system-ui,sans-serif;
+}
+
+
+/* 2. BASE ================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(247,243,237,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(247,243,237,0.025) 1px,transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* 3. MENU ================================================================= */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 4rem;
+  height: 64px;
+  background: rgba(10,10,10,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.nav-logo img { height: 58px; }
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  height: 64px;
+  justify-content: center;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.nav-item > a,
+.nav-top {
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  transition: color .2s;
+  padding: 0 1.25rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  white-space: nowrap;
+}
+.nav-top:focus { outline: none; }
+.nav-top::after {
+  content: '▾';
+  font-size: .55rem;
+  opacity: .5;
+  transition: transform .2s;
+}
+.nav-item:hover .nav-top::after { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  background: rgba(10,10,10,0.98);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  min-width: 220px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all .2s;
+  z-index: 200;
+}
+.nav-item:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-dropdown a {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: .9rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: all .2s;
+}
+.nav-dropdown a:last-child { border-bottom: none; }
+.nav-dropdown a:hover {
+  color: var(--gold);
+  padding-left: 1.75rem;
+  background: var(--gold-dim);
+}
+
+/* Mobile menu (hidden on desktop; see section 7) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: .5rem;
+  background: none;
+  border: none;
+  z-index: 200;
+  justify-self: end;
+  grid-column: 3;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-2);
+  transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg);
+  z-index: 99;
+  padding: 2rem;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-section-label {
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-top: 1.5rem;
+}
+.mobile-menu a {
+  font-family: var(--font-mono);
+  font-size: .95rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: color .2s;
+  font-weight: 500;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu .mobile-cta {
+  background: var(--gold);
+  color: var(--bg);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-weight: 500;
+}
+
+
+/* 4. COMPONENTS =========================================================== */
+
+.eyebrow.center {
+  justify-content: center;
+}
+
+.eyebrow.center::before {
+  display: none;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem,3.2vw,3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .9rem 2.2rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  display: inline-block;
+  transition: all .2s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  opacity: .85;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--border-2);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+
+/* 5. FOOTER =============================================================== */
+
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.footer-logo {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.footer-logo img { height: 36px; }
+.footer-nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.footer-nav a {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-nav a:hover { color: var(--gold); }
+.footer-social {
+  display: flex;
+  gap: .5rem;
+  flex-shrink: 0;
+}
+.footer-social a {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: all .2s;
+}
+.footer-social a:hover {
+  background: var(--gold-dim);
+  color: var(--gold);
+}
+.footer-social svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+.footer-legal {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: .75rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .08em;
+  color: var(--text-3);
+}
+.footer-legal-links {
+  display: flex;
+  gap: 2rem;
+}
+.footer-legal a {
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-legal a:hover { color: var(--text-2); }
+
+
+/* 6. SCROLL FADE-IN =======================================================
+   Add class="reveal" to an element to fade it in as it scrolls into view.
+   Add rd1–rd4 as well to stagger neighbouring elements. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.vis {
+  opacity: 1;
+  transform: none;
+}
+.rd1 { transition-delay: .1s; }
+.rd2 { transition-delay: .2s; }
+.rd3 { transition-delay: .3s; }
+.rd4 { transition-delay: .4s; }
+
+
+/* 7. MOBILE (below 960px) ================================================= */
+
+@media (max-width: 960px) {
+  nav {
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-links { display: none !important; }
+  .hamburger { display: flex !important; }
+
+  footer {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .footer-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+  }
+  .footer-legal {
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1rem 1.5rem;
+    text-align: center;
+  }
+  .footer-legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.5rem;
+  }
+}
